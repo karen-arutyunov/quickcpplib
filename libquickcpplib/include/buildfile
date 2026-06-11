@@ -10,7 +10,7 @@ pub_hdrs = {hxx ixx h}{**                                  \
            quickcpplib/byte/include/nonstd/hxx{byte}       \
            quickcpplib/optional/hxx{optional}
 
-./: lib{quickcpplib}: $pub_hdrs quickcpplib/file{spinlock.natvis}
+./: lib{quickcpplib}: $pub_hdrs quickcpplib/file{*.natvis}
 
 src_pfx = [dir_path] $src_root/include/
 
@@ -30,4 +30,4 @@ lib{quickcpplib}:
   install.subdirs = true
 }
 
-quickcpplib/file{spinlock.natvis}: install = include/quickcpplib/
+file{*.natvis}: install = include/quickcpplib/
