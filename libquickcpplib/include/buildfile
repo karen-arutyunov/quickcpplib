@@ -21,6 +21,12 @@ lib{quickcpplib}:
   cxx.export.poptions = "-I$src_pfx"
 }
 
+# ringbuffer_log.hpp uses dladdr() which glibc prior to 2.34 provides in
+# libdl rather than libc (with 2.34 and later -ldl is a no-op).
+#
+if ($cxx.target.class == 'linux')
+  lib{quickcpplib}: cxx.export.libs += -ldl
+
 # Install into, say, /usr/include/ recreating subdirectories (the public
 # headers are included as <quickcpplib/...>).
 #
