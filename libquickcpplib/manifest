@@ -1,0 +1,17 @@
+: 1
+name: libquickcpplib
+version: 0.0.1-a.0.z
+type: lib,binless
+language: c++
+project: quickcpplib
+summary: Common building blocks C++ 14 - 23 library for low-level libraries
+license: Apache-2.0 OR BSL-1.0
+topics: utilities, header-only
+description-file: README.md
+package-description-file: PACKAGE-README.md
+url: https://github.com/ned14/quickcpplib
+package-url: https://github.com/build2-packaging/quickcpplib
+package-email: packaging@build2.org ; Mailing list.
+depends: * build2 >= 0.18.0
+depends: * bpkg >= 0.18.0
+requires: c++14

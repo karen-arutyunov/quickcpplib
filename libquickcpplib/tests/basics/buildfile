@@ -1,0 +1,3 @@
+import libs = libquickcpplib%lib{quickcpplib}
+
+exe{driver}: {hxx ixx txx cxx}{**} $libs testscript{**}

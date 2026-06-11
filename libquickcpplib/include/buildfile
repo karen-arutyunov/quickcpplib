@@ -1,0 +1,33 @@
+# The vendored span-lite, byte, and optional submodule trees are restricted
+# to their header payloads (included by quickcpplib's span.hpp, byte.hpp,
+# and optional.hpp via relative paths).
+#
+pub_hdrs = {hxx ixx h}{**                                  \
+                       -quickcpplib/span-lite/**           \
+                       -quickcpplib/byte/**                \
+                       -quickcpplib/optional/**}           \
+           quickcpplib/span-lite/include/nonstd/hxx{span}  \
+           quickcpplib/byte/include/nonstd/hxx{byte}       \
+           quickcpplib/optional/hxx{optional}
+
+./: lib{quickcpplib}: $pub_hdrs quickcpplib/file{spinlock.natvis}
+
+src_pfx = [dir_path] $src_root/include/
+
+# Export options.
+#
+lib{quickcpplib}:
+{
+  cxx.export.poptions = "-I$src_pfx"
+}
+
+# Install into, say, /usr/include/ recreating subdirectories (the public
+# headers are included as <quickcpplib/...>).
+#
+{hxx ixx h}{*}:
+{
+  install         = include/
+  install.subdirs = true
+}
+
+quickcpplib/file{spinlock.natvis}: install = include/quickcpplib/

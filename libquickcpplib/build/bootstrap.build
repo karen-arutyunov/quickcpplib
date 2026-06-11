@@ -1,0 +1,7 @@
+project = libquickcpplib
+
+using version
+using config
+using test
+using install
+using dist
